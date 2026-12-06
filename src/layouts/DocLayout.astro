@@ -52,5 +52,52 @@ const modified = lastModified
 				<slot />
 			</div>
 		</article>
+		<script>
+			async function renderMermaidDiagrams() {
+				// Astro 7's markdown engine (Sätteri) emits fenced mermaid blocks as
+				// syntax-highlighted `<pre class="astro-code" data-language="mermaid">`;
+				// plain `<pre class="mermaid">` is accepted too.
+				const diagrams = document.querySelectorAll(
+					'pre.mermaid:not([data-processed]), pre[data-language="mermaid"]:not([data-processed])'
+				);
+				if (diagrams.length === 0) return;
+
+				const { default: mermaid } = await import('mermaid');
+				mermaid.initialize({
+					startOnLoad: false,
+					securityLevel: 'loose',
+					theme: 'default',
+				});
+
+				for (const diagram of diagrams) {
+					diagram.setAttribute('data-processed', 'true');
+					// Highlighted spans still carry the raw source as textContent.
+					const source = diagram.textContent ?? '';
+					try {
+						// Normalize the block: drop the code-highlighting classes and
+						// inline dark theme so the diagram gets the page styling.
+						diagram.className = 'mermaid';
+						diagram.removeAttribute('style');
+						diagram.removeAttribute('tabindex');
+						diagram.removeAttribute('data-language');
+						const id = `mermaid-${Math.random().toString(36).slice(2, 11)}`;
+						const { svg, bindFunctions } = await mermaid.render(id, source);
+						diagram.innerHTML = svg;
+						// mermaid defers its click bindings (e.g. `click … href`
+						// directives) to this callback — without it the rendered
+						// diagrams look clickable but do nothing.
+						bindFunctions?.(diagram);
+					} catch (error) {
+						const message = document.createElement('p');
+						message.style.color = 'red';
+						message.textContent = `Error rendering diagram: ${error}`;
+						diagram.textContent = '';
+						diagram.appendChild(message);
+					}
+				}
+			}
+
+			renderMermaidDiagrams();
+		</script>
 	</body>
 </html>

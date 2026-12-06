@@ -12,7 +12,6 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
-    "astro-mermaid": "^2.2.1",
     "mermaid": "^12.4.1",
     "tailwindcss": "^4.3.5"
   },
