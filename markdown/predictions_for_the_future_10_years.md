@@ -32,7 +32,6 @@ gantt
         China says they have peaked in CO2 emissions :crit, 2030-01-01, 1M
 
     click cl_iran href "https://www.youtube.com/watch?v=N4cs-8mrP_s" %% That's the video where I took the reference
-    click cl_canada href "https://youtu.be/E83dpuyvpiM?t=480"  %% Geo-Strategy Update #8: Why the West is Doomed
     click rxrx_inflection href "https://ir.recursion.com/static-files/74eaf012-5af6-47b2-b47d-976448e06f8b#page=4"
     click rxrx_dose_increase href "https://ir.recursion.com/static-files/74eaf012-5af6-47b2-b47d-976448e06f8b#page=17"
     click rxrx_runway href "https://ir.recursion.com/static-files/74eaf012-5af6-47b2-b47d-976448e06f8b#page=29"

@@ -34,7 +34,7 @@ const modified = lastModified
 	</head>
 	<body class="min-h-screen bg-linear-to-r from-purple-100 to-blue-100 p-4 font-sans text-gray-800 antialiased sm:p-10">
 		<div
-			class="mx-auto mb-6 flex max-w-3xl flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+			class="mx-auto mb-6 flex max-w-3xl flex-col gap-1 sm:flex-row sm:items-center sm:justify-between lg:max-w-5xl 2xl:max-w-6xl"
 		>
 			<a
 				href={base}
@@ -44,7 +44,7 @@ const modified = lastModified
 			</a>
 			{modified && <p class="text-sm text-gray-500">Retocadito por última vez el {modified}</p>}
 		</div>
-		<article class="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-lg sm:p-10">
+		<article class="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-lg sm:p-10 lg:max-w-5xl 2xl:max-w-6xl">
 			<h1 class="mb-8 text-3xl font-extrabold text-purple-600 sm:text-4xl">{title}</h1>
 			<div
 				class="doc-content prose prose-slate max-w-none prose-headings:text-purple-700 prose-a:text-indigo-600 hover:prose-a:text-blue-600"

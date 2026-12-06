@@ -7,7 +7,12 @@ import astroMermaid from 'astro-mermaid';
 export default defineConfig({
 	site: 'https://sorny92.github.io',
 	base: '/info',
-	integrations: [astroMermaid()],
+	integrations: [
+		astroMermaid({
+			// Mermaid only enables interactive `click ... href` links with securityLevel 'loose'.
+			mermaidConfig: { securityLevel: 'loose' },
+		}),
+	],
 	vite: {
 		plugins: [tailwindcss()],
 	},
