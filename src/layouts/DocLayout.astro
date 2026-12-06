@@ -76,7 +76,9 @@ const modified = lastModified
 					try {
 						// Normalize the block: drop the code-highlighting classes and
 						// inline dark theme so the diagram gets the page styling.
-						diagram.className = 'mermaid';
+						// `not-prose` opts the block out of the typography plugin's
+						// dark `pre` background (var(--tw-prose-pre-bg)).
+						diagram.className = 'mermaid not-prose';
 						diagram.removeAttribute('style');
 						diagram.removeAttribute('tabindex');
 						diagram.removeAttribute('data-language');
