@@ -1,0 +1,23 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import DocLayout from '../layouts/DocLayout.astro';
+
+export async function getStaticPaths() {
+	const docs = await getCollection('docs');
+	return docs.map((doc) => ({
+		params: { doc: doc.data.slug },
+		props: { id: doc.id },
+	}));
+}
+
+const { id } = Astro.props;
+const doc = await getEntry('docs', id);
+if (!doc) {
+	return Astro.response.redirect(import.meta.env.BASE_URL, { status: 302 });
+}
+const { Content } = await render(doc);
+---
+
+<DocLayout title={doc.data.title} lastModified={doc.data.lastModified}>
+	<Content />
+</DocLayout>

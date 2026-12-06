@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@layer components {
+	.doc-content img {
+		@apply mx-auto max-h-96 w-auto rounded-lg;
+	}
+
+	/* Mermaid diagrams (gantt et al.): scroll instead of overflowing on narrow
+	   screens, and stay fluid inside the (responsive-width) article column. */
+	.doc-content pre.mermaid {
+		@apply overflow-x-auto;
+	}
+
+	.doc-content pre.mermaid svg {
+		@apply h-auto max-w-full;
+	}
+}
