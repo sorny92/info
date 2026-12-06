@@ -6,7 +6,7 @@
  * content collection in `src/content/docs/`:
  *   - splits the `$$------------$$` title separator into a YAML `title`
  *   - wraps bare mermaid gantt diagrams in ```mermaid fences (rendered
- *     client-side by astro-mermaid)
+ *     client-side by the script in DocLayout.astro)
  *   - rewrites local `assets/...` image references to public URLs and copies
  *     the image files into `public/assets/`
  *   - stamps every document with its last git commit date (`lastModified`)
@@ -122,15 +122,27 @@ function main() {
 		const raw = readFileSync(path.join(MARKDOWN_DIR, rel), 'utf8');
 		const dirRel = path.dirname(rel) === '.' ? '' : path.dirname(rel);
 
-		const sepIndex = raw.indexOf(TITLE_SEPARATOR);
+		// Title = the first non-empty line before the separator (an ATX heading
+		// like `# Title`, or a plain-text title line). Body = everything after
+		// that title line, minus the separator itself. Using just the first line
+		// (rather than "everything before the separator") keeps documents that
+		// mistakenly place the separator further down from swallowing whole
+		// sections into the index menu title.
+		const lines = raw.split('\n');
+		const sepIndex = lines.findIndex((line) => line.trim() === TITLE_SEPARATOR);
 		let title;
 		let body;
 		if (sepIndex === -1) {
 			title = FALLBACK_TITLE;
 			body = raw;
 		} else {
-			title = raw.slice(0, sepIndex).replace(/^#+\s*/, '').trim();
-			body = raw.slice(sepIndex + TITLE_SEPARATOR.length).replace(/^\r?\n/, '');
+			let titleIndex = 0;
+			while (titleIndex < sepIndex && lines[titleIndex].trim() === '') titleIndex++;
+			const hasTitle = titleIndex < sepIndex;
+			title = hasTitle ? lines[titleIndex].replace(/^#+\s*/, '').trim() : '';
+			const bodyLines = lines.filter((_, i) => i > titleIndex && i !== sepIndex);
+			while (bodyLines.length > 0 && bodyLines[0].trim() === '') bodyLines.shift();
+			body = bodyLines.join('\n');
 		}
 		if (!title) title = FALLBACK_TITLE;
 
